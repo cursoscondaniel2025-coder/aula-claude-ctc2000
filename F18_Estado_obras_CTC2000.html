@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado de las obras · CTC2000</title>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2c5282;--teal:#0f8b8d;--blue:#2563eb;--ok:#15803d;--warn:#c2410c;--bad:#c0262d;--fg:#1a1d21;--mut:#5f6670;--line:#e3e6ea;--panel:#fff;--bg:#f4f6f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:24px}
+.hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 60%,var(--teal) 100%);color:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
+.badge{align-self:flex-start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 11px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;margin:0}
+.lede{margin:0;background:rgba(255,255,255,.12);border-left:4px solid #fbbf24;border-radius:6px;padding:12px 16px;max-width:78ch;position:relative;z-index:1}
+.lede b{color:#fde68a;font-weight:600}
+.src{margin:0;font-size:12px;color:rgba(255,255,255,.78)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{--acc:var(--blue);background:color-mix(in srgb,var(--acc) 7%,#fff);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-top:4px solid var(--acc);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.c-blue{--acc:var(--blue)}.c-red{--acc:var(--bad)}.c-amber{--acc:var(--warn)}.c-teal{--acc:var(--teal)}
+.kh{display:flex;align-items:center;gap:10px}
+.ico{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--acc,var(--navy2));color:#fff}
+.ico svg{width:18px;height:18px}
+.kl{font-size:12px;color:var(--mut);font-weight:600}
+.kv{font-family:Georgia,serif;font-size:30px;color:var(--acc);margin-top:4px;white-space:nowrap}
+.kn{font-size:12px;color:var(--mut)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph{display:flex;gap:14px;align-items:flex-start;padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.ph .ico{--acc:var(--navy2)}.ph.red .ico{--acc:var(--bad)}
+h2{font-size:17px;font-weight:600;margin:0}
+.sub{font-size:12px;color:var(--mut);margin:2px 0 0}
+.pb{padding:18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;color:var(--mut);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart{position:relative}
+.chart text{font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:12px}
+.ax{fill:var(--mut)} .yl{fill:var(--fg);font-weight:600;font-size:13px!important} .yt{fill:var(--mut)}
+.vl{fill:var(--fg);font-family:Georgia,serif!important;font-size:18px!important} .bd{font-weight:600}
+.hit{fill:transparent} .row:hover .hit{fill:#eef2f7}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:8px;padding:8px 12px;font-size:12px;white-space:nowrap;display:none;z-index:2}
+.tip strong{display:block;margin-bottom:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;color:#fff;background:var(--navy);font-weight:600;padding:10px 12px;white-space:nowrap}
+.t-red th{background:#9d1f25}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even) td{background:#f7f9fb} tbody tr:hover td{background:#edf3fd}
+.n{text-align:right;white-space:nowrap} th.n{text-align:right} .nw{white-space:nowrap}
+.ob{font-weight:600;white-space:nowrap} .meta{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:600;font-size:12px}
+.p-ok{background:#dcfce7;color:var(--ok)}.p-warn{background:#ffedd5;color:var(--warn)}.p-bad{background:#fde2e2;color:var(--bad)}
+.mini{height:5px;border-radius:3px;background:#dfe3e8;margin-top:5px;min-width:60px;overflow:hidden}.mini i{display:block;height:100%;border-radius:3px}
+.late{color:var(--bad);font-weight:600}
+.alerts{display:flex;flex-direction:column;gap:8px;padding:18px}
+.al{display:flex;gap:8px;border-radius:8px;padding:8px 12px;font-size:12.5px}
+.al svg{flex:none;width:16px;height:16px;margin-top:1px}
+.a-warn{background:#fff4e8;border:1px solid #f6c89a}.a-warn svg{color:var(--warn)}
+.a-bad{background:#fdeeee;border:1px solid #f1b5b7}.a-bad svg{color:var(--bad)}
+details{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--fg);font-weight:600}
+footer{font-size:11px;color:var(--mut);text-align:center}
+@media print{body{background:#fff}.hero,th,.ico,.card,.pill,.mini i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="badge">Control de obras · Informe para dirección</span>
+<h1>Estado de las obras · CTC2000</h1>
+<p class="lede"><b>4</b> de <b>6</b> obras en curso van por detrás del avance previsto. La de mayor retraso es <b>Obra B</b>, con <b>13</b> puntos por debajo de lo previsto.</p>
+<p class="src">Fuente: Estado obras CTC2000.xlsx (hojas Obras e Incidencias) · Informe generado el 06/12/2026</p>
+</header>
+<section class="kpis">
+<div class="card c-blue"><div class="kh"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><span class="kl">Obras en curso</span></div><span class="kv">6</span><span class="kn">Avance real inferior al 100 %</span></div>
+<div class="card c-red"><div class="kh"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="kl">Obras retrasadas</span></div><span class="kv">4</span><span class="kn">Avance real por debajo del previsto</span></div>
+<div class="card c-amber"><div class="kh"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="kl">Incidencias abiertas de prioridad alta</span></div><span class="kv">5</span><span class="kn">Hoja Incidencias, estado «Abierta»</span></div>
+<div class="card c-teal"><div class="kh"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/></svg></span><span class="kl">Presupuesto total</span></div><span class="kv">2.919.000 €</span><span class="kn">Suma de las obras en curso</span></div>
+</section>
+<section class="panel">
+<div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/></svg></span><div><h2>Avance previsto frente a real por obra</h2><p class="sub">La barra es el avance real, coloreada según el retraso; la marca vertical es el avance previsto. Ordenadas de más a menos retraso.</p></div></div>
+<div class="pb">
+<div class="legend"><span><i class="sw" style="width:4px;height:14px;background:#1a1d21"></i>Marca: avance previsto</span><span><i class="sw" style="background:var(--ok)"></i>Real en plazo o adelantada</span><span><i class="sw" style="background:var(--warn)"></i>Real con retraso de hasta 5 puntos</span><span><i class="sw" style="background:var(--bad)"></i>Real con retraso de más de 5 puntos</span></div>
+<div class="chart" id="chart"><svg viewBox="0 0 900 404" width="100%" role="img" aria-label="Avance real frente a previsto por obra">
+<line x1="200.0" x2="200.0" y1="4" y2="376" stroke="#e3e6ea"/><text x="200.0" y="393" text-anchor="start" class="ax">0 %</text>
+<line x1="336.5" x2="336.5" y1="4" y2="376" stroke="#e3e6ea" stroke-dasharray="3 3"/><text x="336.5" y="393" text-anchor="middle" class="ax">25 %</text>
+<line x1="473.0" x2="473.0" y1="4" y2="376" stroke="#e3e6ea" stroke-dasharray="3 3"/><text x="473.0" y="393" text-anchor="middle" class="ax">50 %</text>
+<line x1="609.5" x2="609.5" y1="4" y2="376" stroke="#e3e6ea" stroke-dasharray="3 3"/><text x="609.5" y="393" text-anchor="middle" class="ax">75 %</text>
+<line x1="746.0" x2="746.0" y1="4" y2="376" stroke="#e3e6ea"/><text x="746.0" y="393" text-anchor="end" class="ax">100 %</text>
+<g class="row" data-tip="Obra B · Reforma integral de piso|Avance previsto: 85 %|Avance real: 72 %|Retraso: 13 puntos|Jefe de obra: Marta Climent|Municipio: Valencia (Ruzafa)">
+<rect x="0" y="4" width="900" height="62" class="hit"/>
+<text x="0" y="27.0" dy="0.35em" class="yl">Obra B</text><text x="0" y="45.0" dy="0.35em" class="yt">Reforma integral de piso</text>
+<rect x="200.0" y="26.0" rx="9" height="18" width="546.0" fill="#d5dae1" opacity=".55"/>
+<rect class="bar" x="200.0" y="26.0" rx="9" height="18" width="393.1" fill="#c0262d"/>
+<line x1="664.1" x2="664.1" y1="19.0" y2="51.0" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"/>
+<text x="760" y="29.0" dy="0.35em" class="vl">72 %</text><text x="760" y="48.0" dy="0.35em" class="ax">Previsto 85 %</text>
+<rect x="826" y="20.0" rx="9" height="18" width="70" fill="#c0262d" fill-opacity=".15"/><text x="861" y="29.0" dy="0.35em" text-anchor="middle" class="bd" fill="#c0262d">−13 pts</text>
+</g>
+<line x1="0" x2="900" y1="66" y2="66" stroke="#e3e6ea"/>
+<g class="row" data-tip="Obra E · Vivienda unifamiliar|Avance previsto: 50 %|Avance real: 38 %|Retraso: 12 puntos|Jefe de obra: Raúl Esteve|Municipio: Bétera">
+<rect x="0" y="66" width="900" height="62" class="hit"/>
+<text x="0" y="89.0" dy="0.35em" class="yl">Obra E</text><text x="0" y="107.0" dy="0.35em" class="yt">Vivienda unifamiliar</text>
+<rect x="200.0" y="88.0" rx="9" height="18" width="546.0" fill="#d5dae1" opacity=".55"/>
+<rect class="bar" x="200.0" y="88.0" rx="9" height="18" width="207.5" fill="#c0262d"/>
+<line x1="473.0" x2="473.0" y1="81.0" y2="113.0" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"/>
+<text x="760" y="91.0" dy="0.35em" class="vl">38 %</text><text x="760" y="110.0" dy="0.35em" class="ax">Previsto 50 %</text>
+<rect x="826" y="82.0" rx="9" height="18" width="70" fill="#c0262d" fill-opacity=".15"/><text x="861" y="91.0" dy="0.35em" text-anchor="middle" class="bd" fill="#c0262d">−12 pts</text>
+</g>
+<line x1="0" x2="900" y1="128" y2="128" stroke="#e3e6ea"/>
+<g class="row" data-tip="Obra A · Edificio de 12 viviendas|Avance previsto: 55 %|Avance real: 48 %|Retraso: 7 puntos|Jefe de obra: Raúl Esteve|Municipio: Paterna">
+<rect x="0" y="128" width="900" height="62" class="hit"/>
+<text x="0" y="151.0" dy="0.35em" class="yl">Obra A</text><text x="0" y="169.0" dy="0.35em" class="yt">Edificio de 12 viviendas</text>
+<rect x="200.0" y="150.0" rx="9" height="18" width="546.0" fill="#d5dae1" opacity=".55"/>
+<rect class="bar" x="200.0" y="150.0" rx="9" height="18" width="262.1" fill="#c0262d"/>
+<line x1="500.3" x2="500.3" y1="143.0" y2="175.0" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"/>
+<text x="760" y="153.0" dy="0.35em" class="vl">48 %</text><text x="760" y="172.0" dy="0.35em" class="ax">Previsto 55 %</text>
+<rect x="826" y="144.0" rx="9" height="18" width="70" fill="#c0262d" fill-opacity=".15"/><text x="861" y="153.0" dy="0.35em" text-anchor="middle" class="bd" fill="#c0262d">−7 pts</text>
+</g>
+<line x1="0" x2="900" y1="190" y2="190" stroke="#e3e6ea"/>
+<g class="row" data-tip="Obra F · Rehabilitación de fachada|Avance previsto: 10 %|Avance real: 8 %|Retraso: 2 puntos|Jefe de obra: Sergio Bellver|Municipio: Valencia (Ciutat Vella)">
+<rect x="0" y="190" width="900" height="62" class="hit"/>
+<text x="0" y="213.0" dy="0.35em" class="yl">Obra F</text><text x="0" y="231.0" dy="0.35em" class="yt">Rehabilitación de fachada</text>
+<rect x="200.0" y="212.0" rx="9" height="18" width="546.0" fill="#d5dae1" opacity=".55"/>
+<rect class="bar" x="200.0" y="212.0" rx="9" height="18" width="43.7" fill="#c2410c"/>
+<line x1="254.6" x2="254.6" y1="205.0" y2="237.0" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"/>
+<text x="760" y="215.0" dy="0.35em" class="vl">8 %</text><text x="760" y="234.0" dy="0.35em" class="ax">Previsto 10 %</text>
+<rect x="826" y="206.0" rx="9" height="18" width="70" fill="#c2410c" fill-opacity=".15"/><text x="861" y="215.0" dy="0.35em" text-anchor="middle" class="bd" fill="#c2410c">−2 pts</text>
+</g>
+<line x1="0" x2="900" y1="252" y2="252" stroke="#e3e6ea"/>
+<g class="row" data-tip="Obra C · Nave industrial|Avance previsto: 30 %|Avance real: 31 %|Adelanto: 1 puntos|Jefe de obra: Sergio Bellver|Municipio: Riba-roja de Túria">
+<rect x="0" y="252" width="900" height="62" class="hit"/>
+<text x="0" y="275.0" dy="0.35em" class="yl">Obra C</text><text x="0" y="293.0" dy="0.35em" class="yt">Nave industrial</text>
+<rect x="200.0" y="274.0" rx="9" height="18" width="546.0" fill="#d5dae1" opacity=".55"/>
+<rect class="bar" x="200.0" y="274.0" rx="9" height="18" width="169.3" fill="#15803d"/>
+<line x1="363.8" x2="363.8" y1="267.0" y2="299.0" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"/>
+<text x="760" y="277.0" dy="0.35em" class="vl">31 %</text><text x="760" y="296.0" dy="0.35em" class="ax">Previsto 30 %</text>
+<rect x="826" y="268.0" rx="9" height="18" width="70" fill="#15803d" fill-opacity=".15"/><text x="861" y="277.0" dy="0.35em" text-anchor="middle" class="bd" fill="#15803d">+1 pts</text>
+</g>
+<line x1="0" x2="900" y1="314" y2="314" stroke="#e3e6ea"/>
+<g class="row" data-tip="Obra D · Reforma de local comercial|Avance previsto: 45 %|Avance real: 50 %|Adelanto: 5 puntos|Jefe de obra: Marta Climent|Municipio: Valencia (Benimaclet)">
+<rect x="0" y="314" width="900" height="62" class="hit"/>
+<text x="0" y="337.0" dy="0.35em" class="yl">Obra D</text><text x="0" y="355.0" dy="0.35em" class="yt">Reforma de local comercial</text>
+<rect x="200.0" y="336.0" rx="9" height="18" width="546.0" fill="#d5dae1" opacity=".55"/>
+<rect class="bar" x="200.0" y="336.0" rx="9" height="18" width="273.0" fill="#15803d"/>
+<line x1="445.7" x2="445.7" y1="329.0" y2="361.0" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"/>
+<text x="760" y="339.0" dy="0.35em" class="vl">50 %</text><text x="760" y="358.0" dy="0.35em" class="ax">Previsto 45 %</text>
+<rect x="826" y="330.0" rx="9" height="18" width="70" fill="#15803d" fill-opacity=".15"/><text x="861" y="339.0" dy="0.35em" text-anchor="middle" class="bd" fill="#15803d">+5 pts</text>
+</g>
+</svg><div class="tip" id="tip"></div></div>
+</div>
+</section>
+<section class="panel">
+<div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span><div><h2>Obras ordenadas de más a menos retraso</h2><p class="sub">Retraso = avance previsto − avance real, en puntos. El % gastado en naranja supera el avance real de la obra.</p></div></div>
+<div class="tw"><table><thead><tr><th>Obra</th><th class="n">Avance previsto</th><th class="n">Avance real</th><th class="n">Retraso</th><th class="n">Presupuesto</th><th class="n">Coste a fecha</th><th class="n">% gastado</th><th>Próximo hito</th><th class="n">Fecha del hito</th></tr></thead>
+<tbody><tr><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra B<span class="meta">Reforma integral de piso · Marta Climent</span></td>
+<td class="n">85 %</td><td class="n">72 %<div class="mini"><i style="width:72%;background:#c0262d"></i></div></td>
+<td class="n"><span class="pill p-bad">13 pts</span></td><td class="n">96.000 €</td><td class="n">74.300 €</td>
+<td class="n"><span class="pill p-warn">77,4 %</span></td><td>Montaje de carpintería de aluminio</td><td class="n late">02/12/2026</td></tr><tr><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra E<span class="meta">Vivienda unifamiliar · Raúl Esteve</span></td>
+<td class="n">50 %</td><td class="n">38 %<div class="mini"><i style="width:38%;background:#c0262d"></i></div></td>
+<td class="n"><span class="pill p-bad">12 pts</span></td><td class="n">410.000 €</td><td class="n">232.000 €</td>
+<td class="n"><span class="pill p-warn">56,6 %</span></td><td>Cerramiento de fachada</td><td class="n">15/12/2026</td></tr><tr><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra A<span class="meta">Edificio de 12 viviendas · Raúl Esteve</span></td>
+<td class="n">55 %</td><td class="n">48 %<div class="mini"><i style="width:48%;background:#c0262d"></i></div></td>
+<td class="n"><span class="pill p-bad">7 pts</span></td><td class="n">1.450.000 €</td><td class="n">742.000 €</td>
+<td class="n"><span class="pill p-warn">51,2 %</span></td><td>Forjado planta 3</td><td class="n late">04/12/2026</td></tr><tr><td class="ob"><span class="dot" style="background:#c2410c"></span>Obra F<span class="meta">Rehabilitación de fachada · Sergio Bellver</span></td>
+<td class="n">10 %</td><td class="n">8 %<div class="mini"><i style="width:8%;background:#c2410c"></i></div></td>
+<td class="n"><span class="pill p-warn">2 pts</span></td><td class="n">215.000 €</td><td class="n">19.800 €</td>
+<td class="n"><span class="pill p-warn">9,2 %</span></td><td>Montaje de andamio y licencia de ocupación de vía</td><td class="n late">27/11/2026</td></tr><tr><td class="ob"><span class="dot" style="background:#15803d"></span>Obra C<span class="meta">Nave industrial · Sergio Bellver</span></td>
+<td class="n">30 %</td><td class="n">31 %<div class="mini"><i style="width:31%;background:#15803d"></i></div></td>
+<td class="n"><span class="pill p-ok">-1 pts</span></td><td class="n">620.000 €</td><td class="n">181.000 €</td>
+<td class="n"><span class="pill ">29,2 %</span></td><td>Cubierta de panel sándwich</td><td class="n">10/12/2026</td></tr><tr><td class="ob"><span class="dot" style="background:#15803d"></span>Obra D<span class="meta">Reforma de local comercial · Marta Climent</span></td>
+<td class="n">45 %</td><td class="n">50 %<div class="mini"><i style="width:50%;background:#15803d"></i></div></td>
+<td class="n"><span class="pill p-ok">-5 pts</span></td><td class="n">128.000 €</td><td class="n">61.500 €</td>
+<td class="n"><span class="pill ">48,0 %</span></td><td>Instalación de climatización</td><td class="n late">01/12/2026</td></tr></tbody></table></div>
+<div class="alerts">
+<div class="al a-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Han gastado más porcentaje de su presupuesto que su avance real: <b>Obra A, Obra B, Obra E, Obra F</b>.</span></div>
+<div class="al a-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Fecha del hito en rojo: ya había pasado el 06/12/2026 y el Excel no indica si el hito se ha cumplido.</span></div>
+</div>
+</section>
+<section class="panel">
+<div class="ph red"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><h2>Incidencias abiertas de prioridad alta</h2><p class="sub">De la hoja Incidencias, ordenadas por fecha.</p></div></div>
+<div class="tw"><table class="t-red"><thead><tr><th>Fecha</th><th>Obra</th><th>Incidencia</th><th>Responsable</th></tr></thead><tbody><tr><td class="nw">30/10/2026</td><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra B</td><td>Retraso de la carpintería de aluminio</td><td>Marta Climent</td></tr><tr><td class="nw">07/11/2026</td><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra B</td><td>Humedad en el baño principal</td><td>Marta Climent</td></tr><tr><td class="nw">09/11/2026</td><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra F</td><td>Licencia de ocupación de vía pública sin concedir</td><td>Sergio Bellver</td></tr><tr><td class="nw">19/11/2026</td><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra F</td><td>Desprendimiento de un trozo de cornisa</td><td>Sergio Bellver</td></tr><tr><td class="nw">21/11/2026</td><td class="ob"><span class="dot" style="background:#c0262d"></span>Obra D</td><td>Climatización: falta aprobar la oferta</td><td>Marta Climent</td></tr></tbody></table></div>
+</section>
+<details><summary>Cómo se calculan las cifras</summary><ul>
+<li>Datos del archivo «Estado obras CTC2000.xlsx», hojas Obras e Incidencias. No se incluyen previsiones de entrega.</li>
+<li>Obra en curso: obra con avance real inferior al 100 %.</li>
+<li>Obra retrasada: avance real menor que el avance previsto.</li>
+<li>Retraso: avance previsto menos avance real, en puntos porcentuales. Un valor negativo indica que la obra va adelantada.</li>
+<li>Colores del retraso: verde, en plazo o adelantada; naranja, hasta 5 puntos; rojo, más de 5 puntos. Es un criterio visual del informe, no del Excel.</li>
+<li>% gastado: coste a fecha dividido entre el presupuesto. La columna «% gastado» del Excel está vacía, por eso se calcula aquí.</li>
+</ul></details>
+<footer>CTC2000 · Construcción Tecnológica y Casas 2000 · Informe de estado de obras</footer>
+</div>
+<script>
+(function(){var c=document.getElementById('chart'),t=document.getElementById('tip');
+c.querySelectorAll('.row').forEach(function(g){
+g.addEventListener('mousemove',function(e){var p=g.getAttribute('data-tip').split('|');t.innerHTML='';var s=document.createElement('strong');s.textContent=p[0];t.appendChild(s);p.slice(1).forEach(function(l){var d=document.createElement('div');d.textContent=l;t.appendChild(d);});t.style.display='block';var r=c.getBoundingClientRect(),x=e.clientX-r.left+12;t.style.left=Math.min(x,c.clientWidth-t.offsetWidth)+'px';t.style.top=(e.clientY-r.top+12)+'px';});
+g.addEventListener('mouseleave',function(){t.style.display='none';});});})();
+</script>
+</body>
+</html>
